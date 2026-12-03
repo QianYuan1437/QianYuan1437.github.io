@@ -1,6 +1,19 @@
 {
-  "generated_at": "2026-12-02T08:36:41.468868+00:00",
+  "generated_at": "2026-12-03T11:08:19.314152+00:00",
   "pages": [
+    {
+      "repoName": "ArmTool",
+      "name": "ArmTool",
+      "desc": "Cross-platform robot kinematics and trajectory workbench for DH and URDF models",
+      "url": "https://qianyuan1437.github.io/ArmTool/",
+      "path": "/ArmTool/",
+      "type": "研究",
+      "icon": "🧠",
+      "badge": "研究",
+      "featured": true,
+      "updated_at": "2026-12-03T10:50:32Z",
+      "isFork": false
+    },
     {
       "repoName": "moveit-jazzy-guide",
       "name": "moveit-jazzy-guide",
@@ -11,7 +24,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-02T08:26:24Z",
+      "updated_at": "2026-12-02T09:09:45Z",
       "isFork": false
     },
     {
@@ -37,7 +50,7 @@
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-01T13:29:21Z",
+      "updated_at": "2026-12-02T14:27:27Z",
       "isFork": false
     },
     {
@@ -63,7 +76,7 @@
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-02T06:31:03Z",
+      "updated_at": "2026-12-03T10:58:18Z",
       "isFork": false
     },
     {
@@ -76,7 +89,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-02T08:35:28Z",
+      "updated_at": "2026-12-02T08:41:23Z",
       "isFork": false
     },
     {
@@ -128,7 +141,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-01T12:54:04Z",
+      "updated_at": "2026-12-02T19:03:09Z",
       "isFork": false
     },
     {
@@ -141,7 +154,7 @@
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-02T06:37:16Z",
+      "updated_at": "2026-12-03T11:05:49Z",
       "isFork": false
     },
     {
@@ -154,7 +167,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-01T10:32:18Z",
+      "updated_at": "2026-12-02T08:36:42Z",
       "isFork": false
     },
     {
@@ -167,7 +180,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-01T14:41:10Z",
+      "updated_at": "2026-12-02T20:25:41Z",
       "isFork": false
     },
     {
@@ -180,7 +193,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-01T12:43:40Z",
+      "updated_at": "2026-12-02T18:53:57Z",
       "isFork": false
     },
     {
@@ -349,7 +362,7 @@
       "icon": "🔧",
       "badge": "工具",
       "featured": true,
-      "updated_at": "2026-12-02T04:14:36Z",
+      "updated_at": "2026-12-02T12:32:50Z",
       "isFork": false
     },
     {
