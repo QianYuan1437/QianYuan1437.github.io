@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-24T07:13:06.399582+00:00",
+  "generated_at": "2026-12-24T15:33:55.784111+00:00",
   "pages": [
     {
       "repoName": "Dayloom",
       "name": "Dayloom",
       "desc": "日织 Dayloom · 离线优先的跨平台日程本，支持阿里云 OSS 同步 | Windows · Android · Ubuntu",
-      "url": "https://github.com/QianYuan1437/Dayloom",
+      "url": "https://qianyuan1437.github.io/Dayloom/",
       "path": "/Dayloom/",
       "type": "工具",
       "icon": "🔧",
       "badge": "工具",
-      "featured": false,
-      "updated_at": "2026-12-24T07:10:31Z",
+      "featured": true,
+      "updated_at": "2026-12-24T08:48:46Z",
       "isFork": false
     },
     {
@@ -128,7 +128,7 @@
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-24T03:09:48Z",
+      "updated_at": "2026-12-24T11:18:08Z",
       "isFork": false
     },
     {
@@ -193,7 +193,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-24T05:28:26Z",
+      "updated_at": "2026-12-24T13:29:58Z",
       "isFork": false
     },
     {
@@ -206,7 +206,7 @@
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-24T03:09:01Z",
+      "updated_at": "2026-12-24T11:07:41Z",
       "isFork": false
     },
     {
@@ -219,7 +219,7 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-24T00:04:48Z",
+      "updated_at": "2026-12-24T07:13:07Z",
       "isFork": false
     },
     {
@@ -401,7 +401,7 @@
       "icon": "🔧",
       "badge": "工具",
       "featured": true,
-      "updated_at": "2026-12-02T12:32:50Z",
+      "updated_at": "2026-12-24T08:43:57Z",
       "isFork": false
     },
     {
