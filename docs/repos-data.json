@@ -1,6 +1,19 @@
 {
-  "generated_at": "2026-12-27T09:26:21.891Z",
+  "generated_at": "2026-12-27T09:27:52.722Z",
   "pages": [
+    {
+      "repoName": "ArmTool",
+      "name": "ArmTool",
+      "desc": "Cross-platform robot kinematics and trajectory workbench for DH and URDF models",
+      "url": "https://qianyuan1437.github.io/ArmTool/",
+      "path": "/ArmTool/",
+      "type": "研究",
+      "icon": "🧠",
+      "badge": "研究",
+      "featured": true,
+      "updated_at": "2026-12-27T09:27:26Z",
+      "isFork": false
+    },
     {
       "repoName": "RUA-Atlas",
       "name": "RUA-Atlas",
@@ -12,19 +25,6 @@
       "badge": "研究",
       "featured": true,
       "updated_at": "2026-12-27T09:14:51Z",
-      "isFork": false
-    },
-    {
-      "repoName": "ArmTool",
-      "name": "ArmTool",
-      "desc": "Cross-platform robot kinematics and trajectory workbench for DH and URDF models",
-      "url": "https://qianyuan1437.github.io/ArmTool/",
-      "path": "/ArmTool/",
-      "type": "研究",
-      "icon": "🧠",
-      "badge": "研究",
-      "featured": true,
-      "updated_at": "2026-12-27T09:05:44Z",
       "isFork": false
     },
     {
