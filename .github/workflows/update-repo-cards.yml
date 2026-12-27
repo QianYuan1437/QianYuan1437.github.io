@@ -3,13 +3,15 @@ name: Update Repository Cards
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "23 * * * *"
   push:
     branches:
       - main
     paths:
       - "docs/index.html"
-      - "scripts/generate_repo_data.py"
+      - "docs/catalog.mjs"
+      - "scripts/catalog.test.mjs"
+      - "scripts/generate_repo_data.mjs"
       - ".github/workflows/update-repo-cards.yml"
 
 permissions:
@@ -27,15 +29,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
         with:
-          python-version: "3.13"
+          node-version: "22"
+          package-manager-cache: false
+
+      - run: node --test scripts/catalog.test.mjs
 
       - name: Generate repository data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/generate_repo_data.py
+        run: node scripts/generate_repo_data.mjs
 
       - name: Commit updated repository data
         run: |
