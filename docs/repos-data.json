@@ -1,6 +1,19 @@
 {
-  "generated_at": "2026-12-27T10:56:04.767Z",
+  "generated_at": "2026-12-27T17:00:33.096Z",
   "pages": [
+    {
+      "repoName": "PaperPlay",
+      "name": "PaperPlay",
+      "desc": "Windows Wallpaper Engine 视频订阅管理与本地影音播放器 · Flutter · 托盘纯音频播放",
+      "url": "https://qianyuan1437.github.io/PaperPlay/",
+      "path": "/PaperPlay/",
+      "type": "研究",
+      "icon": "🧠",
+      "badge": "研究",
+      "featured": true,
+      "updated_at": "2026-12-27T15:20:52Z",
+      "isFork": false
+    },
     {
       "repoName": "ArmTool",
       "name": "ArmTool",
@@ -129,19 +142,6 @@
       "badge": "工具",
       "featured": true,
       "updated_at": "2026-12-24T08:43:57Z",
-      "isFork": false
-    },
-    {
-      "repoName": "PaperPlay",
-      "name": "PaperPlay",
-      "desc": "Windows Wallpaper Engine 视频订阅管理与本地影音播放器 · Flutter · 托盘纯音频播放",
-      "url": "https://qianyuan1437.github.io/PaperPlay/",
-      "path": "/PaperPlay/",
-      "type": "研究",
-      "icon": "🧠",
-      "badge": "研究",
-      "featured": true,
-      "updated_at": "2026-12-22T11:18:12Z",
       "isFork": false
     },
     {
