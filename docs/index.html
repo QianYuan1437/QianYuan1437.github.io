@@ -11,7 +11,7 @@
 
 // Apply the saved palette before painting the directory.
 const preferencesKey = "qy:catalog:1";
-const defaults = { theme: "system", accent: "jade" };
+const defaults = { theme: "system", accent: "jade", view: "grid", links: "new", order: "original", sort: "updated" };
 const preferences = { ...defaults };
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 function applyTheme() {
@@ -19,11 +19,14 @@ function applyTheme() {
   root.dataset.theme = preferences.theme === "system"
     ? (systemTheme.matches ? "dark" : "light") : preferences.theme;
   root.dataset.accent = preferences.accent;
+  root.dataset.view = preferences.view;
 }
 try {
   const saved = JSON.parse(localStorage.getItem(preferencesKey));
   for (const [key, values] of Object.entries({
-    theme: ["system","light","dark"], accent: ["jade","blue","violet","amber"]
+    theme: ["system","light","dark"], accent: ["jade","blue","violet","amber"],
+    view: ["grid","list"], links: ["new","same"], order: ["original","mixed"],
+    sort: ["updated","oldest","name","reverse"]
   })) {
     if (values.includes(saved?.[key])) preferences[key] = saved[key];
   }
@@ -51,12 +54,12 @@ systemTheme.addEventListener("change", applyTheme);
 :root[data-accent=violet] { --accent:var(--violet) }
 :root[data-accent=amber] { --accent:var(--amber) }
 body { margin:0; background:var(--page); color:var(--ink); font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
-.wrap { width:min(1136px,90%); margin:auto }
+.wrap { width:min(1160px,91%); margin:auto }
 a { text-decoration:none; color:inherit }
 a:hover { color:var(--accent) }
-button,input,select { font:inherit; color:inherit }
+button,input { font:inherit; color:inherit }
 button { cursor:pointer; border:0; background:transparent }
-:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 header { background:var(--surface); border-bottom:1px solid var(--rule) }
 .bar,nav,.brand,.intro,.search,h2,footer { display:flex; align-items:center }
@@ -64,17 +67,14 @@ header { background:var(--surface); border-bottom:1px solid var(--rule) }
 .bar { height:70px }
 .brand { font-size:18px; font-weight:720; letter-spacing:-.6px; gap:10px }
 nav { font-size:14px; font-weight:550 }
-.intro { margin:46px 0 28px; gap:24px }
-h1 { font-size:clamp(32px,3.4vw,44px); letter-spacing:-.035em; line-height:1.22; margin:0 }
+.intro { margin:42px 0 30px; gap:24px }
+h1 { font-size:clamp(30px,3.1vw,39px); letter-spacing:-.035em; line-height:1.22; margin:0 }
 #hero-meta { margin:10px 0 0; color:var(--muted); font-size:14px }
-.search { width:min(414px,46%); gap:12px; color:var(--muted); background:var(--surface); border-radius:12px; border:1px solid var(--rule); padding:0 16px; box-shadow:0 2px 4px #243d3510 }
+.search { width:min(428px,46%); gap:12px; color:var(--muted); background:var(--surface); border-radius:12px; border:1px solid var(--rule); padding:0 16px; box-shadow:0 2px 4px #243d3510 }
 .search:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--wash) }
-.search input { background:transparent; border:0; flex:1; min-width:0; padding:14px 0; outline:none; color:var(--ink); font-size:16px }
+.search input { background:transparent; border:0; flex:1; min-width:0; padding:12px 0; outline:none; color:var(--ink); font-size:16px }
 kbd { border:1px solid var(--rule); border-radius:5px; font:14px monospace; padding:2px 7px }
-.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px }
-.symbol { flex:none; background:var(--tint); color:var(--tone); border-radius:11px; width:42px; height:42px; display:grid; place-items:center; font:bold 17px/1 "Segoe UI",sans-serif; letter-spacing:-.5px }
 footer.wrap { margin:54px auto 0; padding:22px 0 30px; border-top:1px solid var(--rule); color:var(--muted); font-size:13px; gap:10px; flex-wrap:wrap }
-@media(max-width:1000px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 @media(max-width:700px) {
   .wrap { width:92% }
   .bar { height:58px }
@@ -85,7 +85,6 @@ footer.wrap { margin:54px auto 0; padding:22px 0 30px; border-top:1px solid var(
   .intro { margin:28px 0 17px; display:block }
   .search { width:100%; margin-top:17px }
   .search input { padding:11px 0 }
-  .grid { grid-template-columns:1fr; gap:10px }
 }
 .tool,.done,.heading,.actions,.choices label span {
   display:flex; align-items:center;
@@ -220,87 +219,153 @@ body:has(dialog[open]) { overflow:hidden }
 }
 
 /* Catalog filters */
-.filters,.options,.select,.sites,#chips,#chips button,.card-heading,.card-links,.card-links a {
+:root {
+  --radius:11px;
+  --hover:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --edge:color-mix(in srgb,var(--accent) 52%,var(--rule));
+}
+.status { display:inline-flex; align-items:center; gap:7px; margin-left:16px; font-size:13px }
+.status::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--jade); box-shadow:0 0 0 4px color-mix(in srgb,var(--jade) 11%,transparent) }
+.search:has(#erase:not([hidden])) kbd,.search input::-webkit-search-cancel-button { display:none }
+.search input::placeholder { color:var(--muted); opacity:.9 }
+#erase,.bookmark,#views button,.symbol,.picker i { display:grid; place-items:center; flex:none }
+#erase,.bookmark { width:36px; height:36px; border-radius:9px; color:var(--muted) }
+#erase { margin-right:-9px }
+#erase:hover,.bookmark:hover { color:var(--accent); background:var(--wash) }
+.filters,.options,.picker button,[role=option],.sites,#views,#chips,#chips button,.card-heading,.card-links,.card-links a,#results {
   display:flex; align-items:center;
 }
 .filters {
   justify-content:space-between; gap:12px; flex-wrap:wrap;
   border-bottom:1px solid var(--rule); padding-bottom:18px;
 }
-#chips { gap:5px }
+#chips { gap:4px }
 #chips button {
-  justify-content:center; font-size:14px; padding:0 17px; height:40px; border-radius:24px;
-  color:var(--muted); font-weight:550; white-space:nowrap;
+  justify-content:center; font-size:14px; padding:0 15px; height:40px; border-radius:var(--radius);
+  color:var(--muted); font-weight:600; white-space:nowrap; gap:5px;
 }
-#chips button:hover { background:var(--wash) }
+#chips svg { width:16px; height:16px }
+#chips button:hover { background:var(--wash); color:var(--accent) }
 #chips button[aria-pressed=true] { background:var(--accent); color:var(--on-accent) }
-.options { gap:10px; font-size:14px }
-.select { position:relative; flex:none }
-.select svg { width:16px; height:16px; color:var(--muted); position:absolute; right:10px; pointer-events:none }
-select {
-  border:1px solid var(--rule); border-radius:10px; appearance:none; background:var(--surface);
-  padding:0 32px 0 12px; height:40px; cursor:pointer; color:var(--ink); line-height:20px;
+.options { gap:10px; font-size:14px; line-height:20px }
+.picker { position:relative }
+.picker button,#views {
+  border:1px solid var(--rule); border-radius:var(--radius); background:var(--surface);
+  height:40px; white-space:nowrap;
 }
-select:hover { border-color:var(--accent) }
-.sites { min-height:40px; gap:8px; margin-right:8px; cursor:pointer; white-space:nowrap }
-.sites input { margin:0; width:16px; height:16px; accent-color:var(--accent); cursor:pointer }
-#count { font-size:14px; margin:18px 0 0; color:var(--muted) }
+.picker button { padding:0 10px 0 13px; gap:10px; justify-content:space-between; min-width:110px }
+.picker button svg { width:16px; height:16px; color:var(--muted) }
+.picker button:hover { border-color:var(--edge) }
+.picker button[aria-expanded=true] { border-color:var(--accent); box-shadow:0 0 0 3px var(--wash) }
+.picker button[aria-expanded=true] svg { transform:rotate(180deg); color:var(--accent) }
+[role=listbox] {
+  position:absolute; z-index:5; top:calc(100% + 8px); right:0; width:max(100%,158px);
+  padding:5px; border:1px solid var(--rule); border-radius:14px;
+  background:var(--surface); box-shadow:0 10px 32px #02161324,0 2px 6px #0216130d;
+  overflow:auto; overscroll-behavior:contain;
+}
+[data-theme=dark] [role=listbox] { background:color-mix(in srgb,var(--ink) 4%,var(--surface)); box-shadow:0 12px 32px #0005 }
+[role=listbox].above { top:auto; bottom:calc(100% + 8px) }
+[role=option] { justify-content:space-between; cursor:pointer; min-height:38px; padding:0 11px; border-radius:9px }
+[role=option] + [role=option] { margin-top:2px }
+[role=option] svg { width:17px; height:17px; stroke-width:2.4; visibility:hidden }
+[role=option]:hover { background:var(--hover) }
+[role=option][aria-selected=true] { background:var(--wash); color:var(--accent); font-weight:600 }
+[role=option][aria-selected=true] svg { visibility:visible }
+[role=option]:focus-visible { outline-offset:-2px }
+[role=option][aria-selected=true]:focus-visible { outline:none; box-shadow:inset 0 0 0 1px var(--edge) }
+.sites { min-height:40px; gap:8px; margin-right:6px; cursor:pointer; white-space:nowrap }
+.sites input {
+  margin:0; width:32px; height:19px; border-radius:20px; cursor:pointer; appearance:none;
+  background:color-mix(in srgb,var(--muted) 65%,var(--rule)); padding:3px;
+}
+.sites input::before { content:""; display:block; width:13px; height:13px; border-radius:50%; background:#fff }
+.sites input:checked { background:var(--accent) }
+.sites input:checked::before { transform:translateX(13px); background:var(--on-accent) }
+#views { padding:3px; gap:2px }
+#views button { color:var(--muted); height:100%; width:34px; border-radius:7px }
+#views button:hover { color:var(--accent) }
+#views button[aria-pressed=true] { background:var(--wash); color:var(--accent) }
+#views svg { width:18px; height:18px }
+#results { justify-content:space-between; font-size:14px; margin:10px 0 -10px; color:var(--muted) }
 #empty { padding:44px 0; text-align:center; color:var(--muted) }
-#clear { margin:auto; color:var(--accent) }
+#clear { color:var(--accent); font-weight:500; margin-right:-8px }
+#clear svg { width:16px; height:16px }
 
 /* Project cards */
-.grid { margin-top:22px }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:22px }
 .card {
   --tone:var(--jade);
   display:flex; flex-direction:column; min-width:0; position:relative;
-  background:var(--surface); border:1px solid var(--rule); border-radius:14px; padding:18px 18px 6px;
+  background:var(--surface); border:1px solid var(--rule); border-radius:16px; padding:19px 19px 6px;
+  box-shadow:0 2px 4px #112c2405;
 }
 .card[data-type="学习"] { --tone:var(--blue) }
 .card[data-type="工具"] { --tone:var(--violet) }
 .card[data-type="内容"] { --tone:var(--amber) }
-.symbol { --tint:color-mix(in srgb,var(--tone) 12%,var(--surface)) }
-.card:hover { border-color:var(--tone); box-shadow:0 4px 15px #132f2210 }
-.card-heading { gap:13px }
+.symbol { background:color-mix(in srgb,var(--tone) 11%,var(--surface)); color:var(--tone); border-radius:12px; width:44px; height:44px }
+.symbol svg { width:24px; height:24px; stroke-width:1.7 }
+.card:hover { border-color:var(--edge); box-shadow:0 5px 18px #132f2212 }
+.card-heading { gap:12px }
 .card-heading > div { min-width:0 }
 .card h2 { display:block; margin:0; overflow-wrap:anywhere; font-size:17px; line-height:1.4; letter-spacing:-.25px }
-.card h2 a::after { position:absolute; inset:0; border-radius:14px; content:"" }
+.card h2 a::after { position:absolute; inset:0; border-radius:16px; content:"" }
 .card h2 a:focus-visible { outline:none }
-.card h2 a:focus-visible::after { outline:3px solid var(--accent); outline-offset:2px }
-.card h2 a:hover { color:var(--tone) }
+.card h2 a:focus-visible::after { outline:2px solid var(--accent); outline-offset:2px }
+.bookmark { position:relative; margin:-6px -8px 0 auto; align-self:flex-start }
+.bookmark svg { width:18px; height:18px }
+.bookmark[aria-pressed=true] svg { color:var(--accent); fill:currentColor }
 .meta { color:var(--muted); font-size:12px; margin-top:2px; line-height:18px }
-.desc { color:var(--muted); font-size:14px; margin:13px 0; overflow-wrap:anywhere; line-height:1.55 }
-.card-links { margin-top:auto; justify-content:space-between; border-top:1px solid var(--rule) }
+.desc { color:var(--muted); font-size:14px; margin:15px 0 17px; overflow-wrap:anywhere; line-height:1.6 }
+.card-links { margin-top:auto; justify-content:space-between; border-top:1px solid var(--rule); padding-top:4px }
 .card-links a {
   gap:6px; position:relative; min-height:38px; font-size:13px; color:var(--muted); font-weight:550;
 }
-.card-links .visit { color:var(--accent) }
+.card-links .visit { color:var(--accent); flex-direction:row-reverse }
 .card-links a:hover { text-decoration:underline; text-underline-offset:3px }
 .card-links svg { width:16px; height:16px }
-@media(max-width:860px) {
+[data-view=list] .grid { grid-template-columns:1fr; gap:9px }
+[data-view=list] .card { padding:14px 18px; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:6px 20px }
+[data-view=list] .card-heading { display:contents }
+[data-view=list] .card-heading > div { grid-column:1; grid-row:1; padding-left:56px }
+[data-view=list] .symbol { position:absolute; top:14px; left:18px }
+[data-view=list] .bookmark { grid-row:1/3; grid-column:3; align-self:center; margin:0 -6px 0 -10px }
+[data-view=list] .desc { grid-row:2; grid-column:1; margin:0 0 0 56px }
+[data-view=list] .card-links { grid-row:1/3; grid-column:2; align-self:center; margin:0; padding:0; border:0; gap:18px }
+@media(max-width:1000px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:960px) {
   .filters { flex-direction:column; align-items:stretch; gap:10px; padding-bottom:14px }
   .options { justify-content:flex-end; flex-wrap:wrap }
   .sites { margin-right:auto }
-  #chips button,select,.sites,.card-links a { min-height:44px }
+  #chips button,.picker button,.sites,.card-links a,[role=option],#views { min-height:44px }
   .grid { margin-top:16px }
 }
 @media(max-width:700px) {
+  .grid { grid-template-columns:1fr; gap:12px }
   .card { padding:15px 15px 2px }
   .card h2 { font-size:16px }
-  .desc { margin:10px 0 }
+  .desc { margin:12px 0 }
+  .bookmark { width:44px; height:44px; margin:-8px -12px 0 auto }
   #chips { gap:2px }
   #chips button { padding:0; flex:1 }
-  .options { font-size:13px; gap:6px }
-  select { padding:0 24px 0 9px }
-  .select svg { right:6px }
+  .options { font-size:13px; gap:8px; display:grid; grid-template-columns:1fr 1fr 1fr }
+  .picker button { min-width:0; width:100%; padding:0 7px; gap:3px }
   .sites { gap:6px }
+  #views button { width:39px }
+  .title-row { display:flex; align-items:center; justify-content:space-between }
   nav a,nav .settings { padding:0 7px; min-height:44px }
   nav .settings { margin-right:-7px }
+  [data-view=list] .card { padding:12px 14px 4px; grid-template-columns:minmax(0,1fr) auto; gap:4px }
+  [data-view=list] .symbol { display:none }
+  [data-view=list] .card-heading > div { padding:0 }
+  [data-view=list] .desc { grid-column:1/-1; margin:0; font-size:13px }
+  [data-view=list] .bookmark { grid-column:2; grid-row:1; margin:-6px -11px 0 0 }
+  [data-view=list] .card-links { grid-row:3; grid-column:1/-1; justify-content:flex-start }
 }
-@media(max-width:400px) {
-  select { padding:0 19px 0 6px }
-  .select svg { right:3px; width:14px }
-  .sites { gap:4px }
-  #hero-meta { font-size:13px }
+@media(max-width:440px) {
+  #hero-meta,.status { font-size:12px }
+  #chips svg { display:none }
+  .picker button { min-width:88px }
   .brand { font-size:13px; gap:4px }
   .brand img { width:23px; height:23px }
   nav { font-size:12px }
@@ -310,7 +375,16 @@ select:hover { border-color:var(--accent) }
 @media(max-width:350px) {
   nav .settings span { display:none }
   nav .settings { min-width:44px }
-  #hero-meta { font-size:12px }
+  .status { margin-left:12px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .sites input::before,.picker button svg { transition:transform .16s ease }
+  button,.card,.sites input { transition:background-color .16s,border-color .16s,box-shadow .16s,color .16s }
+}
+@media(forced-colors:active) {
+  .sites input { appearance:auto }
+  .sites input::before { display:none }
+  [aria-pressed=true],[role=option][aria-selected=true]:focus-visible,[role=option][aria-selected=true] { outline:2px solid Highlight; outline-offset:-3px }
 }
 </style>
 </head>
@@ -328,12 +402,16 @@ select:hover { border-color:var(--accent) }
     </header>
     <main class="wrap">
       <div class="intro">
-        <div><h1>仓库目录</h1><p id="hero-meta" aria-live="polite">正在读取目录…</p></div>
-        <label class="search">
+        <div>
+          <div class="title-row"><h1>仓库目录</h1></div>
+          <p id="hero-meta" aria-live="polite">正在读取目录…</p>
+        </div>
+        <div class="search" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
           <input id="search" type="search" aria-label="搜索项目" placeholder="搜索仓库名或描述…" autocomplete="off">
           <kbd>/</kbd>
-        </label>
+          <button id="erase" data-icon="close" aria-label="清空搜索" hidden></button>
+        </div>
       </div>
 
       <div class="filters">
@@ -343,27 +421,43 @@ select:hover { border-color:var(--accent) }
           <button aria-pressed="false">研究</button>
           <button aria-pressed="false">工具</button>
           <button aria-pressed="false">内容</button>
+          <button aria-pressed="false" data-icon="bookmark">收藏</button>
         </div>
         <div class="options">
-          <label class="sites"><input id="sites" type="checkbox">仅看站点</label>
-          <label class="select" data-icon="down">
-            <select id="origin" aria-label="仓库来源">
-              <option value="all">全部来源</option>
-              <option value="original">原生仓库</option>
-              <option value="fork">Fork</option>
-            </select>
-          </label>
-          <label class="select" data-icon="down">
-            <select id="sort" aria-label="排序方式">
-              <option value="updated">最近更新</option>
-              <option value="name">按名称</option>
-            </select>
-          </label>
+          <label class="sites"><input id="sites" type="checkbox" role="switch">仅看站点</label>
+          <div class="picker">
+            <button id="origin" aria-expanded="false" aria-haspopup="listbox" aria-controls="sources" value="all">
+              <span>全部来源</span><i data-icon="down"></i>
+            </button>
+            <div id="sources" role="listbox" aria-label="仓库来源" hidden>
+              <div role="option" data-value="all" aria-selected="true">全部来源</div>
+              <div role="option" data-value="original" aria-selected="false">原生仓库</div>
+              <div role="option" data-value="fork" aria-selected="false">Fork</div>
+            </div>
+          </div>
+          <div class="picker">
+            <button id="sort" aria-expanded="false" aria-haspopup="listbox" aria-controls="sorting" value="updated">
+              <span>最近更新</span><i data-icon="down"></i>
+            </button>
+            <div id="sorting" role="listbox" aria-label="排序方式" hidden>
+              <div role="option" data-value="updated" aria-selected="true">最近更新</div>
+              <div role="option" data-value="name" aria-selected="false">名称升序</div>
+              <div role="option" data-value="reverse" aria-selected="false">名称降序</div>
+              <div role="option" data-value="oldest" aria-selected="false">最早更新</div>
+            </div>
+          </div>
+          <div id="views" role="group" aria-label="显示方式">
+            <button value="grid" data-icon="grid" title="卡片视图" aria-label="卡片视图"></button>
+            <button value="list" data-icon="list" title="列表视图" aria-label="列表视图"></button>
+          </div>
         </div>
       </div>
-      <p id="count" role="status" hidden></p>
+      <div id="results" hidden>
+        <span id="count" role="status"></span>
+        <button id="clear" class="tool" data-icon="close">清除筛选</button>
+      </div>
       <div class="grid" id="all-grid"></div>
-      <div id="empty" hidden><p>没有匹配的项目</p><button id="clear" class="tool">清除筛选</button></div>
+      <p id="empty" hidden></p>
       <noscript>请启用 JavaScript 或通过顶部 GitHub 链接查看仓库。</noscript>
     </main>
     <footer class="wrap"><span id="now"></span><a href="#directory">回到顶部</a></footer>
@@ -392,7 +486,21 @@ select:hover { border-color:var(--accent) }
             <label><input type="radio" name="accent" value="amber"><span><i class="swatch" aria-hidden="true"></i>琥珀</span></label>
           </div>
         </fieldset>
-        <p id="saveStatus" role="status">外观仅用于仓库目录，自动保存在当前浏览器。</p>
+        <fieldset>
+          <legend>项目链接</legend>
+          <div class="choices">
+            <label><input type="radio" name="links" value="new"><span>新标签页打开</span></label>
+            <label><input type="radio" name="links" value="same"><span>当前页打开</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>仓库排序</legend>
+          <div class="choices">
+            <label><input type="radio" name="order" value="original"><span>原生仓库优先</span></label>
+            <label><input type="radio" name="order" value="mixed"><span>与 Fork 混排</span></label>
+          </div>
+        </fieldset>
+        <p id="saveStatus" role="status">设置和收藏仅保存在当前浏览器。</p>
       </div>
       <div class="actions">
         <button id="reset" type="button" class="tool" data-icon="reload">恢复默认</button>
@@ -409,11 +517,12 @@ select:hover { border-color:var(--accent) }
           <h2><a target="_blank" rel="noopener"></a></h2>
           <div class="meta"></div>
         </div>
+        <button class="bookmark" data-icon="bookmark" aria-pressed="false"></button>
       </div>
       <p class="desc"></p>
       <div class="card-links">
         <a class="repo" target="_blank" rel="noopener" data-icon="repo">仓库</a>
-        <a class="visit" target="_blank" rel="noopener" data-icon="globe">访问站点</a>
+        <a class="visit" target="_blank" rel="noopener" data-icon="external">访问站点</a>
       </div>
     </article>
   </template>
@@ -423,6 +532,21 @@ select:hover { border-color:var(--accent) }
 
     const $ = id => document.getElementById(id);
     const icons = {
+      check: "m5 12 4 4L19 6",
+      bookmark: "M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z",
+      grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      list: "M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12",
+      external: "M14 4h6v6m0-6L10 14m10 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4",
+      paper: "M5 21V3h9l5 5v13ZM14 3v6h5M9 13h6M9 17h4",
+      library: "M4 4v16M8 4v16m4-15 4-1 5 15-4 1z",
+      robot: "M4 20h16M6 20v-3h8v3M8 17l-3-6 2-3 5 9M7 8l7-5 3 3-8 6m8-6 2 3m-4 3 4-3 3 4-2 2m-5-3 2 3",
+      audio: "M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4",
+      player: "M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3Zm5 4 6 4-6 4z",
+      calendar: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2",
+      news: "M18 8h3v11q0 2-2 2H5q-2 0-2-2V3h14v16q0 2 2 2ZM7 8h6m-6 4h6m-6 4h3",
+      tools: "m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16",
+      layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+      cloud: "M6 18a5 5 0 0 1 0-10 6 6 0 0 1 11.6 1A4.5 4.5 0 1 1 18 18M12 21V11m-4 4 4-4 4 4",
       settings: "M3 6h4m5 0h9M3 18h9m5 0h4M7 6a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0",
       close: "m6 6 12 12M6 18 18 6",
       reload: "M20 10a8 8 0 1 0-1.2 7M20 4v6h-6",
@@ -430,26 +554,32 @@ select:hover { border-color:var(--accent) }
       repo: "M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M9 3v8l2.5-2 2.5 2V3",
       globe: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM2.5 12h19M12 2.5q-8 9.5 0 19 8-9.5 0-19Z"
     };
+    function icon(name) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 24 24");
+      svg.setAttribute("aria-hidden","true");
+      const path = document.createElementNS(svg.namespaceURI,"path");
+      path.setAttribute("d",icons[name]);
+      svg.append(path);
+      return svg;
+    }
+
     const template = $("project").content;
     for (const root of [document, template]) {
-      for (const el of root.querySelectorAll("[data-icon]")) {
-        const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-        svg.setAttribute("viewBox","0 0 24 24");
-        svg.setAttribute("aria-hidden","true");
-        const path = document.createElementNS(svg.namespaceURI,"path");
-        path.setAttribute("d",icons[el.dataset.icon]);
-        svg.append(path);
-        el.prepend(svg);
-      }
+      for (const el of root.querySelectorAll("[data-icon]")) el.prepend(icon(el.dataset.icon));
     }
 
     const dialog = $("preferences");
     const form = dialog.querySelector("form");
     function syncForm() {
-      for (const [key,value] of Object.entries(preferences)) form.elements[key].value = value;
+      for (const input of form.querySelectorAll("input")) {
+        input.checked = input.value === preferences[input.name];
+      }
     }
-    function save() {
+    function save(refreshCards = false) {
       applyTheme();
+      syncView();
+      if (refreshCards) render();
       try {
         localStorage.setItem(preferencesKey, JSON.stringify(preferences));
       } catch {
@@ -462,25 +592,127 @@ select:hover { border-color:var(--accent) }
     };
     form.onchange = event => {
       preferences[event.target.name] = event.target.value;
-      save();
+      save(["links","order"].includes(event.target.name));
     };
     $("reset").onclick = () => {
       Object.assign(preferences,defaults);
       syncForm();
-      save();
+      setSort(preferences.sort);
+      save(true);
     };
 
     let allPages = [];
     let category = "全部";
     const date = new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"});
 
-    const marks = { "143709123.xyz":"Q", IEEECBF:"IE", ArxivCBF:"ar", osssync:"OS" };
+    const bookmarkKey = "qy:catalog:bookmarks";
+    const bookmarks = new Set();
+    try {
+      const names = JSON.parse(localStorage.getItem(bookmarkKey));
+      if (Array.isArray(names)) names.forEach(name => bookmarks.add(name));
+    } catch { /* Allow session-only bookmarks. */ }
+
+    function syncView() {
+      for (const button of $("views").children) {
+        button.setAttribute("aria-pressed", String(button.value === preferences.view));
+      }
+    }
+
+    const narrow = matchMedia("(max-width:700px)");
+    function placeViews() {
+      document.querySelector(narrow.matches ? ".title-row" : ".options").append($("views"));
+    }
+    narrow.addEventListener("change",placeViews);
+    placeViews();
+    syncView();
+    for (const button of $("views").children) {
+      button.onclick = () => {
+        preferences.view = button.value;
+        save();
+      };
+    }
+
+    // Focus follows the highlighted option. Commit only on click, Enter or Space.
+    function setupPicker(button, onSelect) {
+      const picker = button.parentElement;
+      const menu = $(button.getAttribute("aria-controls"));
+      const options = [...menu.children];
+      const selected = () => options.find(item => item.dataset.value === button.value);
+      function close(restore = false) {
+        menu.hidden = true;
+        button.setAttribute("aria-expanded","false");
+        if (restore) button.focus({preventScroll:true});
+      }
+      function open() {
+        menu.hidden = false;
+        button.setAttribute("aria-expanded","true");
+        const rect = button.getBoundingClientRect();
+        const below = innerHeight - rect.bottom;
+        const above = rect.top;
+        const flip = below < menu.scrollHeight + 20 && above > below;
+        menu.classList.toggle("above", flip);
+        menu.style.maxHeight = Math.max(48,(flip ? above : below) - 16) + "px";
+        selected().focus();
+      }
+      function setValue(value) {
+        button.value = value;
+        const current = selected();
+        button.querySelector("span").textContent = current.textContent;
+        button.setAttribute("aria-label",menu.getAttribute("aria-label") + "，" + current.textContent);
+        for (const item of options) item.setAttribute("aria-selected", String(item === current));
+      }
+      options.forEach((item,index) => {
+        item.tabIndex = -1;
+        item.append(icon("check"));
+        item.onclick = () => {
+          setValue(item.dataset.value);
+          close(true);
+          onSelect(button.value);
+        };
+        item.onkeydown = event => {
+          const to = {ArrowDown:(index+1)%options.length, ArrowUp:(index+options.length-1)%options.length,
+            Home:0, End:options.length-1};
+          if (Object.hasOwn(to,event.key)) options[to[event.key]].focus();
+          else if (event.key === "Enter" || event.key === " ") item.click();
+          else if (event.key === "Escape") close(true);
+          else return;
+          event.preventDefault();
+        };
+      });
+      button.onclick = () => menu.hidden ? open() : close(true);
+      button.onkeydown = event => {
+        if (["ArrowUp","ArrowDown"].includes(event.key)) {
+          event.preventDefault();
+          open();
+        }
+      };
+      picker.addEventListener("focusout", event => {
+        if (!picker.contains(event.relatedTarget)) close();
+      });
+      document.addEventListener("pointerdown", event => {
+        if (!menu.hidden && !picker.contains(event.target)) close();
+      });
+      window.addEventListener("resize", () => { if (!menu.hidden) close(true); });
+      setValue(button.value);
+      return setValue;
+    }
+    const setOrigin = setupPicker($("origin"), render);
+    const setSort = setupPicker($("sort"), value => {
+      preferences.sort = value;
+      save(true);
+    });
+    setSort(preferences.sort);
+
+    const marks = {
+      "143709123.xyz":"globe", ArxivCBF:"paper", IEEECBF:"library", ArmTool:"robot",
+      "ArmPos-Show":"robot", "RUA-Atlas":"layers", PaperPlay:"player", Dayloom:"calendar",
+      OpenSpeak:"audio", TechNews:"news", osssync:"cloud", "justin-sun-podcast":"audio"
+    };
+    const types = { "学习":"library", "研究":"layers", "工具":"tools", "内容":"news" };
     function card(page) {
       const node = template.firstElementChild.cloneNode(true);
       node.dataset.type = page.type;
-      const words = page.name.replace(/([a-z])([A-Z])/g,"$1 $2").split(/[^a-z0-9]+/i).filter(Boolean);
-      node.querySelector(".symbol").textContent = Object.hasOwn(marks,page.name) ? marks[page.name]
-        : words.slice(0,2).map(word => word[0]).join("").toUpperCase() || "#";
+      node.querySelector(".symbol").append(icon(Object.hasOwn(marks,page.name) ? marks[page.name] : types[page.type]));
       const title = node.querySelector("h2 a");
       title.href = page.url;
       title.title = page.path;
@@ -499,27 +731,65 @@ select:hover { border-color:var(--accent) }
       } else {
         visit.remove();
       }
+      if (preferences.links === "same") {
+        for (const link of node.querySelectorAll("a")) link.removeAttribute("target");
+      }
+      const bookmark = node.querySelector(".bookmark");
+      bookmark.setAttribute("aria-label","收藏 " + page.name);
+      function mark() {
+        bookmark.setAttribute("aria-pressed",String(bookmarks.has(page.name)));
+        bookmark.title = bookmarks.has(page.name) ? "取消收藏" : "收藏到此浏览器";
+      }
+      mark();
+      bookmark.onclick = () => {
+        if (bookmarks.has(page.name)) bookmarks.delete(page.name);
+        else bookmarks.add(page.name);
+        try {
+          localStorage.setItem(bookmarkKey, JSON.stringify([...bookmarks]));
+        } catch {
+          $("saveStatus").textContent = "浏览器禁止存储，收藏仅在当前页面生效。";
+        }
+        mark();
+        if (category === "收藏") {
+          const next = node.nextElementSibling || node.previousElementSibling;
+          node.remove();
+          updateCount($("all-grid").childElementCount);
+          (next?.querySelector(".bookmark") || $("clear")).focus({preventScroll:true});
+        }
+      };
       return node;
     }
 
+    function updateCount(total) {
+      const filtered = category !== "全部" || $("search").value.trim() ||
+        $("sites").checked || $("origin").value !== "all";
+      $("results").hidden = !filtered;
+      $("count").textContent = "找到 " + total + " 个项目";
+      $("empty").hidden = !allPages.length || total > 0;
+      $("empty").textContent = category === "收藏" && !allPages.some(p => bookmarks.has(p.name))
+        ? "还没有收藏。点击项目右上角的书签即可收藏。" : "没有匹配的项目，请尝试其他关键词或筛选条件。";
+    }
     function render() {
       const q = $("search").value.trim().toLowerCase();
+      $("erase").hidden = !$("search").value;
       const origin = $("origin").value;
       const sites = $("sites").checked;
-      const byName = $("sort").value === "name";
+      const sort = preferences.sort;
       const list = allPages.filter(p =>
-        (category === "全部" || p.type === category) &&
+        (category === "全部" || (category === "收藏" ? bookmarks.has(p.name) : p.type === category)) &&
         (!sites || p.featured) &&
         (origin === "all" || p.isFork === (origin === "fork")) &&
         (!q || (p.name + " " + p.desc).toLowerCase().includes(q))
       );
-      // Keep owned projects ahead of forks for either sort order.
-      list.sort((a,b) => Number(a.isFork) - Number(b.isFork) ||
-        (byName ? a.name.localeCompare(b.name,"zh-CN") : Date.parse(b.updated_at) - Date.parse(a.updated_at)));
+      list.sort((a,b) => {
+        if (preferences.order === "original" && a.isFork !== b.isFork) return Number(a.isFork) - Number(b.isFork);
+        if (sort === "name" || sort === "reverse") {
+          return a.name.localeCompare(b.name,"zh-CN") * (sort === "name" ? 1 : -1);
+        }
+        return (Date.parse(b.updated_at) - Date.parse(a.updated_at)) * (sort === "updated" ? 1 : -1);
+      });
       $("all-grid").replaceChildren(...list.map(card));
-      $("count").hidden = !list.length || list.length === allPages.length;
-      $("count").textContent = "找到 " + list.length + " 个项目";
-      $("empty").hidden = !allPages.length || !!list.length;
+      updateCount(list.length);
     }
 
     function selectType(type) {
@@ -529,21 +799,24 @@ select:hover { border-color:var(--accent) }
       }
       render();
     }
-    $("chips").onclick = event => {
-      if (event.target.matches("button")) selectType(event.target.textContent);
-    };
+    for (const button of $("chips").children) button.onclick = () => selectType(button.textContent);
     $("clear").onclick = () => {
       $("search").value = "";
       $("sites").checked = false;
-      $("origin").value = "all";
+      setOrigin("all");
       selectType("全部");
       $("search").focus();
     };
+    $("erase").onclick = () => {
+      $("search").value = "";
+      $("search").focus();
+      render();
+    };
     $("search").oninput = render;
-    for (const id of ["sites","origin","sort"]) $(id).onchange = render;
+    $("sites").onchange = render;
     document.addEventListener("keydown", event => {
       if (dialog.open || event.key !== "/" || event.ctrlKey || event.altKey || event.metaKey ||
-          event.target.matches("input,select")) return;
+          event.target.matches("input")) return;
       event.preventDefault();
       $("search").focus();
     });
@@ -551,8 +824,11 @@ select:hover { border-color:var(--accent) }
     function show(pages, time, source) {
       allPages = pages;
       render();
-      $("hero-meta").textContent =
-        `${pages.length} 个公开项目 · ${pages.filter(p => p.featured).length} 个站点 · ${source}`;
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = source;
+      $("hero-meta").replaceChildren(pages.length + " 个公开项目 · " +
+        pages.filter(p => p.featured).length + " 个站点",status);
       $("now").textContent = "目录数据时间 · " + new Date(time).toLocaleString("zh-CN");
     }
 
