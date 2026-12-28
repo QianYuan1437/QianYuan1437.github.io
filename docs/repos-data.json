@@ -1,30 +1,17 @@
 {
-  "generated_at": "2026-12-28T02:14:24.129Z",
+  "generated_at": "2026-12-28T09:17:22.517Z",
   "pages": [
     {
-      "repoName": "ArxivCBF",
-      "name": "ArxivCBF",
-      "desc": "arXiv 控制障碍函数（CBF）论文追踪",
-      "url": "https://qianyuan1437.github.io/ArxivCBF/",
-      "path": "/ArxivCBF/",
+      "repoName": "IEEECBF",
+      "name": "IEEECBF",
+      "desc": "控制障碍函数（CBF）期刊与预印本追踪",
+      "url": "https://qianyuan1437.github.io/IEEECBF/",
+      "path": "/IEEECBF/",
       "type": "研究",
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-28T02:14:01Z",
-      "isFork": false
-    },
-    {
-      "repoName": "PaperPlay",
-      "name": "PaperPlay",
-      "desc": "Windows Wallpaper Engine 视频订阅管理与本地影音播放器 · Flutter · 托盘纯音频播放",
-      "url": "https://qianyuan1437.github.io/PaperPlay/",
-      "path": "/PaperPlay/",
-      "type": "研究",
-      "icon": "🧠",
-      "badge": "研究",
-      "featured": true,
-      "updated_at": "2026-12-27T15:20:52Z",
+      "updated_at": "2026-12-28T09:04:29Z",
       "isFork": false
     },
     {
@@ -37,7 +24,7 @@
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-27T10:50:26Z",
+      "updated_at": "2026-12-28T07:42:56Z",
       "isFork": false
     },
     {
@@ -50,20 +37,59 @@
       "icon": "📰",
       "badge": "内容",
       "featured": true,
-      "updated_at": "2026-12-27T10:49:36Z",
+      "updated_at": "2026-12-28T07:30:12Z",
       "isFork": false
     },
     {
-      "repoName": "IEEECBF",
-      "name": "IEEECBF",
-      "desc": "控制障碍函数（CBF）期刊与预印本追踪",
-      "url": "https://qianyuan1437.github.io/IEEECBF/",
-      "path": "/IEEECBF/",
+      "repoName": "RUA-Atlas",
+      "name": "RUA-Atlas",
+      "desc": "机器人智能体中文研究手册 | Robot-Use Agents · 论文与源码解读、评测实验及 arXiv 研究追踪",
+      "url": "https://qianyuan1437.github.io/RUA-Atlas/",
+      "path": "/RUA-Atlas/",
       "type": "研究",
       "icon": "🧠",
       "badge": "研究",
       "featured": true,
-      "updated_at": "2026-12-27T10:13:07Z",
+      "updated_at": "2026-12-28T06:59:53Z",
+      "isFork": false
+    },
+    {
+      "repoName": "TechNews",
+      "name": "TechNews",
+      "desc": "每日科技圈新闻自动聚合，GitHub Actions 驱动，发布于 GitHub Pages",
+      "url": "https://qianyuan1437.github.io/TechNews/",
+      "path": "/TechNews/",
+      "type": "内容",
+      "icon": "📰",
+      "badge": "内容",
+      "featured": true,
+      "updated_at": "2026-12-28T03:43:02Z",
+      "isFork": false
+    },
+    {
+      "repoName": "PaperPlay",
+      "name": "PaperPlay",
+      "desc": "Windows Wallpaper Engine 视频订阅管理与本地影音播放器 · Flutter · 托盘纯音频播放",
+      "url": "https://qianyuan1437.github.io/PaperPlay/",
+      "path": "/PaperPlay/",
+      "type": "研究",
+      "icon": "🧠",
+      "badge": "研究",
+      "featured": true,
+      "updated_at": "2026-12-28T02:52:34Z",
+      "isFork": false
+    },
+    {
+      "repoName": "ArxivCBF",
+      "name": "ArxivCBF",
+      "desc": "arXiv 控制障碍函数（CBF）论文追踪",
+      "url": "https://qianyuan1437.github.io/ArxivCBF/",
+      "path": "/ArxivCBF/",
+      "type": "研究",
+      "icon": "🧠",
+      "badge": "研究",
+      "featured": true,
+      "updated_at": "2026-12-28T02:14:01Z",
       "isFork": false
     },
     {
@@ -80,19 +106,6 @@
       "isFork": false
     },
     {
-      "repoName": "RUA-Atlas",
-      "name": "RUA-Atlas",
-      "desc": "机器人智能体中文研究手册 | Robot-Use Agents · 论文与源码解读、评测实验及 arXiv 研究追踪",
-      "url": "https://qianyuan1437.github.io/RUA-Atlas/",
-      "path": "/RUA-Atlas/",
-      "type": "研究",
-      "icon": "🧠",
-      "badge": "研究",
-      "featured": true,
-      "updated_at": "2026-12-27T09:14:51Z",
-      "isFork": false
-    },
-    {
       "repoName": "Dayloom",
       "name": "Dayloom",
       "desc": "日织 Dayloom · 离线优先的跨平台日程本，支持阿里云 OSS 同步 | Windows · Android · Ubuntu",
@@ -103,19 +116,6 @@
       "badge": "工具",
       "featured": true,
       "updated_at": "2026-12-27T08:33:57Z",
-      "isFork": false
-    },
-    {
-      "repoName": "TechNews",
-      "name": "TechNews",
-      "desc": "每日科技圈新闻自动聚合，GitHub Actions 驱动，发布于 GitHub Pages",
-      "url": "https://qianyuan1437.github.io/TechNews/",
-      "path": "/TechNews/",
-      "type": "内容",
-      "icon": "📰",
-      "badge": "内容",
-      "featured": true,
-      "updated_at": "2026-12-27T03:10:22Z",
       "isFork": false
     },
     {
@@ -327,19 +327,6 @@
       "isFork": false
     },
     {
-      "repoName": "MarkDown",
-      "name": "MarkDown",
-      "desc": "个人 MarkDown 知识库",
-      "url": "https://qianyuan1437.github.io/MarkDown/",
-      "path": "/MarkDown/",
-      "type": "内容",
-      "icon": "📰",
-      "badge": "内容",
-      "featured": true,
-      "updated_at": "2026-08-07T03:31:26Z",
-      "isFork": false
-    },
-    {
       "repoName": "IsaacGym",
       "name": "IsaacGym",
       "desc": "机器人强化学习环境配置与训练指南 (IsaacGym + RSL-RL + Unitree RL Gym + MuJoCo)",
@@ -390,19 +377,6 @@
       "featured": false,
       "updated_at": "2026-06-04T16:54:32Z",
       "isFork": true
-    },
-    {
-      "repoName": "FreeType-Whisper-Studio",
-      "name": "FreeType-Whisper-Studio",
-      "desc": "暂无仓库描述。",
-      "url": "https://qianyuan1437.github.io/FreeType-Whisper-Studio/",
-      "path": "/FreeType-Whisper-Studio/",
-      "type": "内容",
-      "icon": "📰",
-      "badge": "内容",
-      "featured": true,
-      "updated_at": "2026-03-24T03:44:10Z",
-      "isFork": false
     },
     {
       "repoName": "PubPaper",
@@ -467,19 +441,6 @@
       "badge": "研究",
       "featured": true,
       "updated_at": "2026-03-06T02:43:02Z",
-      "isFork": false
-    },
-    {
-      "repoName": "RealMap",
-      "name": "RealMap",
-      "desc": "暂无仓库描述。",
-      "url": "https://qianyuan1437.github.io/RealMap/",
-      "path": "/RealMap/",
-      "type": "内容",
-      "icon": "📰",
-      "badge": "内容",
-      "featured": true,
-      "updated_at": "2026-03-05T14:50:54Z",
       "isFork": false
     },
     {
