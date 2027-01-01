@@ -1,6 +1,32 @@
 {
-  "generated_at": "2027-01-01T02:54:14.388Z",
+  "generated_at": "2027-01-01T11:28:02.488Z",
   "pages": [
+    {
+      "repoName": "143709123.xyz",
+      "name": "143709123.xyz",
+      "desc": "Personal homepage for 143709123.xyz",
+      "url": "https://143709123.xyz/",
+      "path": "/",
+      "type": "内容",
+      "icon": "📰",
+      "badge": "内容",
+      "featured": true,
+      "updated_at": "2027-01-01T07:42:52Z",
+      "isFork": false
+    },
+    {
+      "repoName": "TechNews",
+      "name": "TechNews",
+      "desc": "每日科技圈新闻自动聚合，GitHub Actions 驱动，发布于 GitHub Pages",
+      "url": "https://qianyuan1437.github.io/TechNews/",
+      "path": "/TechNews/",
+      "type": "内容",
+      "icon": "📰",
+      "badge": "内容",
+      "featured": true,
+      "updated_at": "2027-01-01T04:23:56Z",
+      "isFork": false
+    },
     {
       "repoName": "IEEECBF",
       "name": "IEEECBF",
@@ -25,32 +51,6 @@
       "badge": "研究",
       "featured": true,
       "updated_at": "2026-12-31T13:26:09Z",
-      "isFork": false
-    },
-    {
-      "repoName": "143709123.xyz",
-      "name": "143709123.xyz",
-      "desc": "Personal homepage for 143709123.xyz",
-      "url": "https://143709123.xyz/",
-      "path": "/",
-      "type": "内容",
-      "icon": "📰",
-      "badge": "内容",
-      "featured": true,
-      "updated_at": "2026-12-31T07:28:31Z",
-      "isFork": false
-    },
-    {
-      "repoName": "TechNews",
-      "name": "TechNews",
-      "desc": "每日科技圈新闻自动聚合，GitHub Actions 驱动，发布于 GitHub Pages",
-      "url": "https://qianyuan1437.github.io/TechNews/",
-      "path": "/TechNews/",
-      "type": "内容",
-      "icon": "📰",
-      "badge": "内容",
-      "featured": true,
-      "updated_at": "2026-12-31T04:06:07Z",
       "isFork": false
     },
     {
