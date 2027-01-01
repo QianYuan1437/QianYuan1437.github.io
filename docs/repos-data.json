@@ -1,6 +1,19 @@
 {
-  "generated_at": "2027-01-01T11:28:02.488Z",
+  "generated_at": "2027-01-01T20:06:14.004Z",
   "pages": [
+    {
+      "repoName": "RUA-Atlas",
+      "name": "RUA-Atlas",
+      "desc": "机器人智能体中文研究手册 | Robot-Use Agents · 论文与源码解读、评测实验及 arXiv 研究追踪",
+      "url": "https://qianyuan1437.github.io/RUA-Atlas/",
+      "path": "/RUA-Atlas/",
+      "type": "研究",
+      "icon": "🧠",
+      "badge": "研究",
+      "featured": true,
+      "updated_at": "2027-01-01T13:55:13Z",
+      "isFork": false
+    },
     {
       "repoName": "143709123.xyz",
       "name": "143709123.xyz",
@@ -38,19 +51,6 @@
       "badge": "研究",
       "featured": true,
       "updated_at": "2027-01-01T02:45:45Z",
-      "isFork": false
-    },
-    {
-      "repoName": "RUA-Atlas",
-      "name": "RUA-Atlas",
-      "desc": "机器人智能体中文研究手册 | Robot-Use Agents · 论文与源码解读、评测实验及 arXiv 研究追踪",
-      "url": "https://qianyuan1437.github.io/RUA-Atlas/",
-      "path": "/RUA-Atlas/",
-      "type": "研究",
-      "icon": "🧠",
-      "badge": "研究",
-      "featured": true,
-      "updated_at": "2026-12-31T13:26:09Z",
       "isFork": false
     },
     {
